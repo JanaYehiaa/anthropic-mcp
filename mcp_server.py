@@ -23,7 +23,20 @@ def read_doc(
             raise ValueError(f"Doc with id {doc_id} not found")
     return docs[doc_id]
 
-# TODO: Write a tool to edit a doc
+
+@mcp.tool(
+     name="edit_doc",
+     description="Edit a document by replacing string with another string"
+)
+def edit_doc(
+    doc_id: str = Field(description="Id of the document to read"),
+    old_string : str = Field(description="Old text to be replaced. Must match exactly, including whitespace if found."),
+    new_string : str = Field(description="New text to be iserted in place of the old text")
+):
+    if doc_id not in docs:
+            raise ValueError(f"Doc with id {doc_id} not found")
+    docs[doc_id] = docs[doc_id].replace(old_string, new_string)
+
 # TODO: Write a resource to return all doc id's
 # TODO: Write a resource to return the contents of a particular doc
 # TODO: Write a prompt to rewrite a doc in markdown format
